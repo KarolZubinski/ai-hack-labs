@@ -2,6 +2,8 @@
 <html lang="pl">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0c1113">
 <meta name="description" content="Poznaj 10 zagrożeń w aplikacjach AI. Sprawdź przykładowe dane i oczekiwane wyniki testów, przećwicz ocenę zdarzeń w 100 ćwiczeniach i rozwiąż 10 spraw.">
@@ -14,11 +16,12 @@
 <a class="skip" href="#main">Przejdź do treści</a>
 <div class="shell">
 <aside id="side">
+ <button type="button" id="closeMenu" class="btn border slim drawer-close">Zamknij menu</button>
  <a class="brand" href="../../index.html" aria-label="AI Hack Labs, pulpit"><span class="brandmark" aria-hidden="true">⬡</span>AI Hack <b>Labs</b></a>
  <nav aria-label="Nawigacja główna"><div class="navlabel">Pracownia</div><div id="mainnav"></div><div class="navlabel topics-label">Obszary tematyczne</div><div id="topicnav"></div></nav>
  <div class="sidefoot"><span class="session-icon" data-icon="database"></span><div><strong>Zapis lokalny</strong><small id="storeStatus">W tej przeglądarce</small></div></div>
 </aside>
-<button class="shade" id="shade" aria-label="Zamknij menu" hidden></button>
+<div class="shade" id="shade" hidden></div>
 <div class="bodywrap">
 <header class="topbar"><button class="iconbtn mobilemenu" id="menu" aria-label="Otwórz nawigację" aria-expanded="false" aria-controls="side"><span data-icon="menu"></span></button><div class="crumb"><span data-icon="grid"></span><span>Pracownia</span><span class="slash">/</span><strong id="crumb">Pulpit</strong></div><span class="demo"><i></i> Tryb symulacji</span></header>
 <main id="main" tabindex="-1">
@@ -164,7 +167,7 @@
 </main>
 <footer><span>AI Hack Labs</span></footer>
 </div></div>
-<dialog id="confirmClear"><form method="dialog"><h2>Usunąć zapisane wyniki?</h2><p>Usuniesz wszystkie oceny scenariuszy, notatki i rozwiązania spraw zapisane w tej aplikacji na tym urządzeniu.</p><div class="actions"><button class="btn border" value="cancel" autofocus>Anuluj</button><button class="btn danger" value="clear">Usuń wyniki</button></div></form></dialog>
+<dialog id="confirmClear" aria-labelledby="clearTitle" aria-describedby="clearDescription"><form method="dialog"><h2 id="clearTitle">Usunąć zapisane wyniki?</h2><p id="clearDescription">Usuniesz wszystkie oceny scenariuszy, notatki i rozwiązania spraw zapisane w tej aplikacji na tym urządzeniu.</p><div class="actions"><button class="btn border" value="cancel" autofocus>Anuluj</button><button class="btn danger" value="clear">Usuń wyniki</button></div></form></dialog>
 <div id="live" role="status" aria-live="polite" class="sr"></div>
 <noscript>Włącz JavaScript, aby otworzyć laboratorium i zapisywać oceny ćwiczeń.</noscript>
 <script defer src="../../assets/js/adresy.js"></script>

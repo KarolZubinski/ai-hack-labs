@@ -21,7 +21,16 @@ function reports(){
  }).join('')+'</tbody></table></div>':'<div class="empty">'+icon('chart')+'<h3>Tu pojawi się pierwsza ocena</h3><p>Otwórz scenariusz i oceń regułę na podstawie dziennika.</p><a class="btn" href="'+routeHref(sceneLink('LLM-01'))+'">Otwórz scenariusz</a></div>')+'<p class="note">Scenariusz zaliczasz po pierwszej trafnej ocenie. W trudnych ćwiczeniach zaliczenie wymaga poprawnego werdyktu oraz wskazania właściwego wpisu. Trafność obejmuje wszystkie zapisane próby. Dane są przechowywane w tej przeglądarce.</p>';
  $('json').onclick=()=>exportFile('json');$('csv').onclick=()=>exportFile('csv');$('clear').onclick=()=>$('confirmClear').showModal();
 }
-$('confirmClear').addEventListener('close',()=>{if($('confirmClear').returnValue==='clear'){clearCaseResults();syncStorage(()=>[]);reports();$('live').textContent='Wyczyszczono zapisane wyniki.'}$('confirmClear').returnValue=''});
+$('confirmClear').addEventListener('close',()=>{
+ if($('confirmClear').returnValue==='clear'){
+  clearCaseResults();
+  syncStorage(()=>[]);
+  reports();
+  $('main').focus();
+  $('live').textContent='Wyczyszczono zapisane wyniki.';
+ }
+ $('confirmClear').returnValue='';
+});
 
 function renderPage() {
   pageTitle('Moje wyniki');

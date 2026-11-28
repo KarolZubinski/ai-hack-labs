@@ -16,7 +16,7 @@ function logEvents(trace){
  return events;
 }
 const key='ai-hack-labs.assessments.v1';
-let storageOk=true, rows=[], query='', filter='all', lastFocus=null;
+let storageOk=true, rows=[], query='', filter='all';
 function unpack(raw){
  const list=JSON.parse(raw||'[]');
  if(!Array.isArray(list))return [];

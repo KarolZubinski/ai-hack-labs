@@ -28,20 +28,46 @@ function renderNav(page,topic=''){
  $('mainnav').innerHTML=navs.map(([key,ic,title])=>'<a class="navlink '+(page===key?'active':'')+'" '+(page===key?'aria-current="page"':'')+' href="'+routeHref('#'+key)+'">'+icon(ic)+title+(key==='katalog'?'<span class="navnum">'+library.length+'</span>':'')+'</a>').join('');
  $('topicnav').innerHTML=Object.entries(topics).map(([key,t])=>'<a class="navlink topiclink '+t.color+(key===topic?' active':'')+'" '+(key===topic?'aria-current="true"':'')+' href="'+routeHref('#katalog/'+key)+'"><i class="dot"></i>'+esc(t.name)+'</a>').join('');
 }
+const mobileMenu = matchMedia('(max-width:790px)');
 function drawer(open,returnFocus=false){
+ const side = $('side');
+ const menu = $('menu');
  document.body.classList.toggle('menu-open',open);
- $('shade').hidden=!open;
- $('menu').setAttribute('aria-expanded',String(open));
- if(open){lastFocus=document.activeElement;$('side').querySelector('a').focus()}
- else if(returnFocus&&lastFocus){lastFocus.focus();lastFocus=null}
+ $('shade').hidden = !open;
+ document.querySelector('.bodywrap').inert = open;
+ document.querySelector('.skip').inert = open;
+ menu.setAttribute('aria-expanded',String(open));
+ if(open){
+  side.setAttribute('role','dialog');
+  side.setAttribute('aria-modal','true');
+  side.setAttribute('aria-label','Menu nawigacyjne');
+  $('closeMenu').focus();
+ } else {
+  side.removeAttribute('role');
+  side.removeAttribute('aria-modal');
+  side.removeAttribute('aria-label');
+  if(returnFocus) menu.focus();
+ }
 }
-$('menu').onclick=()=>drawer(true);$('shade').onclick=()=>drawer(false,true);
+$('menu').onclick=()=>drawer(true);
+$('closeMenu').onclick=$('shade').onclick=()=>drawer(false,true);
 document.addEventListener('keydown',e=>{
  if(!document.body.classList.contains('menu-open')) return;
  if(e.key==='Escape'){drawer(false,true);return}
- if(e.key==='Tab'){const links=[...$('side').querySelectorAll('a')];if(e.shiftKey&&document.activeElement===links[0]){e.preventDefault();links.at(-1).focus()}else if(!e.shiftKey&&document.activeElement===links.at(-1)){e.preventDefault();links[0].focus()}}
+ if(e.key==='Tab'){
+  const controls = $('side').querySelectorAll('button, a[href]');
+  const first = controls[0];
+  const last = controls[controls.length - 1];
+  if(e.shiftKey && document.activeElement===first){e.preventDefault();last.focus()}
+  else if(!e.shiftKey && document.activeElement===last){e.preventDefault();first.focus()}
+ }
 });
-matchMedia('(max-width:790px)').addEventListener('change',()=>drawer(false));
+mobileMenu.addEventListener('change',event=>{
+ const focus = document.activeElement;
+ drawer(false);
+ if(event.matches && $('side').contains(focus)) $('menu').focus();
+ if(!event.matches && (focus===$('closeMenu') || focus===$('menu'))) $('side').querySelector('a').focus();
+});
 $('side').addEventListener('click',e=>{if(e.target.closest('a')&&document.body.classList.contains('menu-open')){drawer(false);$('main').focus({preventScroll:true})}});
 document.querySelector('.skip').addEventListener('click',e=>{e.preventDefault();$('main').focus()});
 document.querySelector('.brandmark').innerHTML=icon('logo');
@@ -49,7 +75,8 @@ document.querySelectorAll('[data-icon]').forEach(n=>n.innerHTML=icon(n.dataset.i
 function stat(label,value,ic,detail=''){return '<div class="stat"><span class="stat-label">'+label+'</span>'+icon(ic)+'<strong>'+value+'</strong>'+detail+'</div>'}
 function stats(){
  const done=learned().size,total=totalScenes,correct=rows.filter(completed).length;
- return '<div class="stats">'+stat('Opanowane scenariusze',done+' <small>/ '+total+'</small>','book','<span class="meter"><i style="width:'+done/total*100+'%"></i></span>')+stat('Zapisane oceny',rows.length,'doc')+stat('Trafność ocen',rows.length?Math.round(correct/rows.length*100)+'<small> %</small>':'—','target')+'</div>';
+ const progress = '<progress class="meter" aria-hidden="true" value="'+done+'" max="'+total+'"></progress>';
+ return '<div class="stats">'+stat('Opanowane scenariusze',done+' <small>/ '+total+'</small>','book',progress)+stat('Zapisane oceny',rows.length,'doc')+stat('Trafność ocen',rows.length?Math.round(correct/rows.length*100)+'<small> %</small>':'—','target')+'</div>';
 }
 function pageTitle(text){$('crumb').textContent=text;document.title=text+' · AI Hack Labs'}
 function mast(title,desc){return '<div class="mast"><h1>'+title+'</h1><p>'+desc+'</p></div>'}
