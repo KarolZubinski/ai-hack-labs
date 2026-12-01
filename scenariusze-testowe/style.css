@@ -15,20 +15,6 @@
   margin: 0;
 }
 
-.spec-language {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  color: var(--muted);
-  font-size: .83rem;
-}
-
-.spec-language select {
-  appearance: auto;
-  padding: 6px;
-  margin-left: 4px;
-}
-
 .spec-table {
   width: 100%;
   border-collapse: collapse;

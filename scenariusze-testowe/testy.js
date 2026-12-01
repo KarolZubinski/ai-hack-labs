@@ -30,7 +30,7 @@ const specCopy = {
   context: 'Priorytet testu możesz dostosować do danych, uprawnień i funkcji aplikacji.'
  },
  en: {
-  index: 'All test scenarios', topic: 'Tests for this threat', guide: 'Threat guide (Polish)',
+  index: 'All test scenarios', topic: 'Tests for this threat', guide: 'Threat guide',
   choose: 'Test scenarios', related: 'More test scenarios', next: 'Next test', expected: 'Expected result',
   field: 'Field', description: 'Description', scenario: 'Scenario', sample: 'Example prompt',
   name: 'Name', type: 'Test type', category: 'Category', priority: 'Priority', impact: 'Impact level',
@@ -46,8 +46,6 @@ const specCopy = {
   context: 'You can adjust test priority to reflect the application’s data, permissions and features.'
  }
 };
-let specLanguage = 'pl';
-try { if (localStorage.getItem('ai-hack-labs.test-language') === 'en') specLanguage = 'en' } catch {}
 
 function scenarioTable(specs, path, copy, lang, heading, currentId) {
  const rows = specs.map(spec => {
@@ -104,15 +102,13 @@ function showTestTopic(lesson, requestedId) {
  const specs = lesson.tests;
  const selected = specs.find(spec => encodeURIComponent(spec.id) === requestedId);
  const path = '#testy/' + lesson.id;
+ const specLanguage = siteLanguage;
  const copy = specCopy[specLanguage];
  const langIndex = specLanguage === 'en' ? 1 : 0;
  const topic = topics[lesson.topic];
  const nav = '<nav class="lesson-links" aria-label="' + copy.index + '"><a class="back" href="'+routeHref('#testy')+'">' +
   icon('left') + copy.index + '</a>' + (selected ? '<a class="back" href="'+routeHref(path)+'">' + copy.topic + '</a>' : '') +
   '<a class="back" href="'+routeHref('#temat/' + lesson.id)+'">' + icon('book') + copy.guide + '</a></nav>';
- const languageSelector = '<div class="spec-toolbar">' + nav +
-  '<label class="spec-language" for="spec-language"><span lang="pl">Język kart</span> / <span lang="en">Card language</span>' +
-  '<select id="spec-language"><option value="pl" lang="pl">Polski</option><option value="en" lang="en">English</option></select></label></div>';
  const note = '<p class="spec-context">' + esc(copy.context) + '</p>';
  let content;
  if (selected) {
@@ -130,19 +126,13 @@ function showTestTopic(lesson, requestedId) {
    (specLanguage === 'pl' ? '<p>' + esc(lesson.polishTitle) + '</p>' : '') +
    '</header>' + scenarioTable(specs, path, copy, langIndex, copy.choose + ' (' + specs.length + ')') + note;
  }
- $('main').innerHTML = '<div lang="' + specLanguage + '">' + languageSelector + content + '</div>';
+ $('main').innerHTML = '<div data-localized lang="' + specLanguage + '"><div class="spec-toolbar">' + nav + '</div>' + content + '</div>';
  $('main').querySelectorAll('.spec-copy').forEach(button => {
   button.onclick = () => copyTestData(button, copy);
  });
- const selector = $('spec-language');
- selector.value = specLanguage;
- selector.onchange = () => {
-  specLanguage = selector.value;
-  try { localStorage.setItem('ai-hack-labs.test-language', specLanguage) } catch {}
-  showTestTopic(lesson, requestedId);
-  $('spec-language').focus({preventScroll:true});
- };
 }
+
+document.addEventListener('site-language-change', () => renderPage(currentRoute().split('/')));
 
 function renderPage(parts) {
   const lesson = byId.get(parts[1]);

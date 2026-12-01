@@ -284,11 +284,35 @@ aside nav {
 }
 
 .crumb,
-.demo {
+.topbar-pill {
   display: flex;
   align-items: center;
   gap: 10px;
   font-size: .83rem;
+}
+
+.topbar-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 8px;
+}
+
+.crumb {
+  min-width: 0;
+}
+
+.crumb strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 570px) {
+  .crumb>span {
+    display: none;
+  }
 }
 
 .crumb {
@@ -309,7 +333,8 @@ aside nav {
   color: #65716f;
 }
 
-.demo {
+.topbar-pill {
+  background: transparent;
   border: 1px solid #31473a;
   color: var(--mint);
   border-radius: 99px;
@@ -318,7 +343,9 @@ aside nav {
   white-space: nowrap;
 }
 
-.demo i {
+.topbar-pill::before {
+  content: "";
+  flex: none;
   width: 6px;
   height: 6px;
   border-radius: 50%;
@@ -1170,7 +1197,7 @@ dialog::backdrop {
   }
 
   .crumb,
-  .demo {
+  .topbar-pill {
     font-size: .72rem;
   }
 
