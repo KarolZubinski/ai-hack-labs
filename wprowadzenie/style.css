@@ -15,6 +15,12 @@ main {
   margin-block: 0 clamp(28px, 4vw, 52px);
 }
 
+.intro-section :is(h2, h3),
+.starter-example h2 {
+  display: block;
+  text-align: center;
+}
+
 .intro-section h2 {
   margin-bottom: 14px;
 }
