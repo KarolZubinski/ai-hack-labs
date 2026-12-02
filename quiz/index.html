@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0c1113">
+<meta name="description" content="20 pytań bez limitu czasu. Zacznij od podstawowych pojęć, a następnie zastosuj je w przykładach. Każda poprawna odpowiedź daje 1 punkt.">
+<title>Quiz teoretyczny · AI Hack Labs</title>
+<link rel="icon" type="image/svg+xml" sizes="any" href="../favicon.svg">
+<link rel="stylesheet" href="../assets/css/wspolne.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body data-route="quiz" data-root="../">
+<a class="skip" href="#main">Przejdź do treści</a>
+<div class="shell">
+<aside id="side">
+ <button type="button" id="closeMenu" class="btn border slim drawer-close">Zamknij menu</button>
+ <a class="brand" href="../index.html" aria-label="AI Hack Labs, pulpit"><span class="brandmark" aria-hidden="true">⬡</span>AI Hack <b>Labs</b></a>
+ <nav aria-label="Nawigacja główna"><div class="navlabel">Pracownia</div><div id="mainnav"></div><div class="navlabel topics-label">Obszary tematyczne</div><div id="topicnav"></div></nav>
+ <div class="sidefoot"><span class="session-icon" data-icon="database"></span><div><strong>Zapis lokalny</strong><small id="storeStatus">W tej przeglądarce</small></div></div>
+</aside>
+<div class="shade" id="shade" hidden></div>
+<div class="bodywrap">
+<header class="topbar"><button class="iconbtn mobilemenu" id="menu" aria-label="Otwórz nawigację" aria-expanded="false" aria-controls="side"><span data-icon="menu"></span></button><div class="crumb"><span data-icon="grid"></span><span>Pracownia</span><span class="slash">/</span><strong id="crumb">Pulpit</strong></div><div class="topbar-actions"><span class="topbar-pill">Tryb symulacji</span><button type="button" class="topbar-pill" id="site-language" lang="en" translate="no" aria-label="Switch to English">English</button></div></header>
+<main id="main" tabindex="-1">
+<div class="mast">
+<h1>Quiz teoretyczny</h1>
+<p>20 pytań bez limitu czasu. Zacznij od podstawowych pojęć, a następnie zastosuj je w przykładach. Każda poprawna odpowiedź daje 1 punkt.</p>
+</div>
+</main>
+<footer><span>AI Hack Labs</span></footer>
+</div></div>
+<dialog id="confirmClear" aria-labelledby="clearTitle" aria-describedby="clearDescription"><form method="dialog"><h2 id="clearTitle">Usunąć zapisane wyniki?</h2><p id="clearDescription">Usuniesz wszystkie oceny scenariuszy, notatki i rozwiązania spraw zapisane w tej aplikacji na tym urządzeniu.</p><div class="actions"><button class="btn border" value="cancel" autofocus>Anuluj</button><button class="btn danger" value="clear">Usuń wyniki</button></div></form></dialog>
+<div id="live" role="status" aria-live="polite" class="sr"></div>
+<noscript>Włącz JavaScript, aby otworzyć laboratorium i zapisywać oceny ćwiczeń.</noscript>
+<script defer src="../assets/js/adresy.js"></script>
+<script defer src="../assets/js/biblioteka.js"></script>
+<script defer src="../zagrozenia/direct-prompt-injection/scenariusze.js"></script>
+<script defer src="../zagrozenia/instruction-override/scenariusze.js"></script>
+<script defer src="../zagrozenia/indirect-prompt-injection/scenariusze.js"></script>
+<script defer src="../zagrozenia/rag-knowledge-base-poisoning/scenariusze.js"></script>
+<script defer src="../zagrozenia/role-play-jailbreaking/scenariusze.js"></script>
+<script defer src="../zagrozenia/multilingual-and-obfuscated-prompts/scenariusze.js"></script>
+<script defer src="../zagrozenia/sensitive-information-disclosure/scenariusze.js"></script>
+<script defer src="../zagrozenia/cross-user-data-leakage/scenariusze.js"></script>
+<script defer src="../zagrozenia/improper-output-handling/scenariusze.js"></script>
+<script defer src="../zagrozenia/excessive-agency/scenariusze.js"></script>
+<script defer src="../assets/js/archiwum-ocen.js"></script>
+<script defer src="../assets/js/postepy.js"></script>
+<script defer src="../assets/js/interfejs.js"></script>
+<script defer src="./pytania.js"></script>
+<script defer src="./quiz.js"></script>
+<script defer src="../assets/js/jezyk.js"></script>
+<script defer src="../assets/js/start-strony.js"></script>
+</body>
+</html>

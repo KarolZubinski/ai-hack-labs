@@ -14,7 +14,7 @@ function plan(stageNumber){
   return;
  }
  $('main').innerHTML=pageIntro+
-  '<a class="back" href="'+routeHref('#start')+'">'+icon('book')+'Jak czytać dziennik? Przykład z zaproszeniem</a>'+
+  '<a class="back" href="'+routeHref('#start')+'">'+icon('book')+'Wstęp do bezpieczeństwa AI</a>'+
   '<div class="road">'+stages.map(group=>
    '<section class="box"><span class="overline">Etap '+group.number+'</span><h2>'+esc(group.title)+'</h2><p>'+esc(group.description)+'</p>'+
    '<span class="caption">'+stageProgress(group,done)+'</span><a class="btn border slim" href="'+routeHref('#plan/'+group.number)+'">Pokaż tematy ('+group.lessons.length+')</a></section>'

@@ -1,4 +1,4 @@
 function renderPage() {
-  pageTitle('Jak czytać dziennik');
-  renderNav('pulpit');
+  pageTitle('Wstęp');
+  renderNav('start');
 }

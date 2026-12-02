@@ -23,7 +23,7 @@ const paths = {
 function icon(name){return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">'+(paths[name]||'')+'</svg>'}
 const $ = id => document.getElementById(id);
 function esc(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-const navs=[['pulpit','grid','Pulpit'],['katalog','book','Katalog zagrożeń'],['testy','flask','Scenariusze testowe'],['sprawy','search','Sprawy do zbadania'],['wyniki','chart','Moje wyniki'],['plan','route','Plan nauki']];
+const navs=[['pulpit','grid','Pulpit'],['start','doc','Wstęp'],['katalog','book','Katalog zagrożeń'],['testy','flask','Scenariusze testowe'],['quiz','check','Quiz teoretyczny'],['sprawy','search','Sprawy do zbadania'],['wyniki','chart','Moje wyniki'],['plan','route','Plan nauki']];
 function renderNav(page,topic=''){
  $('mainnav').innerHTML=navs.map(([key,ic,title])=>'<a class="navlink '+(page===key?'active':'')+'" '+(page===key?'aria-current="page"':'')+' href="'+routeHref('#'+key)+'">'+icon(ic)+title+(key==='katalog'?'<span class="navnum">'+library.length+'</span>':'')+'</a>').join('');
  $('topicnav').innerHTML=Object.entries(topics).map(([key,t])=>'<a class="navlink topiclink '+t.color+(key===topic?' active':'')+'" '+(key===topic?'aria-current="true"':'')+' href="'+routeHref('#katalog/'+key)+'"><i class="dot"></i>'+esc(t.name)+'</a>').join('');

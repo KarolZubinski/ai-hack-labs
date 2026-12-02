@@ -1,5 +1,109 @@
-.starter-example {
-  max-width: 78ch;
+main {
+  max-width: 64rem;
+  margin-inline: auto;
+}
+
+.mast {
+  text-align: center;
+}
+
+.mast p {
+  margin-inline: auto;
+}
+
+.intro-section {
+  margin-block: 0 clamp(28px, 4vw, 52px);
+}
+
+.intro-section h2 {
+  margin-bottom: 14px;
+}
+
+.intro-section h3 {
+  font-size: 1.05rem;
+}
+
+.intro-section p + h3 {
+  margin-top: 24px;
+}
+
+.intro-flow {
+  padding: clamp(16px, 2vw, 28px);
+  margin: 0;
+  border: 1px solid var(--edge);
+  border-radius: 11px;
+  background: var(--panel);
+}
+
+.intro-flow li {
+  margin-inline-start: 1.6em;
+}
+
+.intro-flow li + li {
+  margin-top: 16px;
+}
+
+.intro-flow li::marker {
+  color: var(--mint);
+  font-family: var(--mono);
+}
+
+.intro-section .intro-flow p {
+  margin-bottom: 0;
+}
+
+.intro-glossary {
+  margin: 0;
+}
+
+.intro-threats details {
+  margin: 0;
+  padding-block: 12px;
+}
+
+.intro-section p,
+.starter-example p {
+  overflow-wrap: anywhere;
+}
+
+.intro-section p,
+.intro-glossary dd {
+  margin: 8px 0 14px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.intro-section a {
+  color: var(--mint);
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+
+.intro-section details,
+.intro-glossary > div {
+  border-top: 1px solid var(--edge);
+  padding-top: 12px;
+}
+
+.intro-glossary dt {
+  font-weight: 650;
+}
+
+.starter-example > p {
+  margin-bottom: 16px;
+}
+
+.starter-example .rule {
+  margin-top: 0;
+}
+
+main > .actions {
+  justify-content: center;
+}
+
+.starter-example .trace-row {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
 }
 
 .starter-example details {

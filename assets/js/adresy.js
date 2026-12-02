@@ -2,6 +2,7 @@ const pagePaths = {
   "pulpit": "index.html",
   "katalog": "katalog/index.html",
   "testy": "scenariusze-testowe/index.html",
+  "quiz": "quiz/index.html",
   "sprawy": "sprawy-do-zbadania/index.html",
   "wyniki": "wyniki/index.html",
   "plan": "plan-nauki/index.html",

@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0c1113">
 <meta name="description" content="Poznaj 10 zagrożeń w aplikacjach AI. Sprawdź przykładowe dane i oczekiwane wyniki testów, przećwicz ocenę zdarzeń w 100 ćwiczeniach i rozwiąż 10 spraw.">
-<title>Jak czytać dziennik · AI Hack Labs</title>
+<title>Wstęp · AI Hack Labs</title>
 <link rel="icon" type="image/svg+xml" sizes="any" href="../favicon.svg">
 <link rel="stylesheet" href="../assets/css/wspolne.css">
 <link rel="stylesheet" href="../wprowadzenie/style.css">
@@ -27,11 +27,68 @@
 <main id="main" tabindex="-1">
 <a class="back" href="../index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"></path></svg>Pulpit</a>
 <div class="mast">
-<h1>Co naprawdę zrobił asystent?</h1>
-<p>W tym fikcyjnym przykładzie porównasz zgodę użytkowniczki, komunikat na ekranie i zapis w usłudze pocztowej.</p>
+<h1>Wstęp</h1>
+<p>Jak działa aplikacja z modelem językowym i gdzie mogą pojawić się błędy bezpieczeństwa?</p>
 </div>
+<section class="intro-section">
+<h2>Od czego zacząć: model i aplikacja</h2>
+<h3>Jak powstaje odpowiedź?</h3>
+<p>Model językowy uczy się podczas treningu przewidywać kolejne fragmenty tekstu, nazywane tokenami. Tokenem może być całe słowo, część słowa lub znak. Gdy pytasz o termin dostawy, model tworzy odpowiedź krok po kroku, korzystając z wzorców poznanych podczas treningu i z informacji dostępnych w tej rozmowie.</p>
+<p>Z samego numeru zamówienia model nie dowie się, gdzie jest paczka. Może jednak ułożyć przekonujące zdanie o dostawie. Gdy podaje wymyślony termin jako fakt, masz do czynienia z przykładem halucynacji. Aby sprawdzić termin, potrzebujesz źródła, takiego jak aktualny zapis przewoźnika.</p>
+<h3>Skąd asystent zna moje zamówienie?</h3>
+<p>Aplikacja otaczająca model obsługuje logowanie, rozmowę i połączenie z systemem zamówień. Może pobrać status paczki i dołączyć go do pytania. Ten zestaw informacji to kontekst. Podanie nowego statusu w kontekście pozwala odpowiedzieć na bieżące pytanie bez ponownego trenowania modelu.</p>
+<p>Jeśli rozmawiasz jako Ewa, aplikacja powinna sprawdzić, czy wolno Ci odczytać właśnie to zamówienie, zanim przekaże jego dane do modelu. Nawet doskonale napisane streszczenie będzie wyciekiem, jeśli opowiada Ewie o prywatnej przesyłce Jana.</p>
+</section>
+<section class="intro-section">
+<h2>Prześledź jedno pytanie od początku do końca</h2>
+<ol class="intro-flow">
+<li><h3>Pytanie</h3><p>Ewa pyta „Kiedy dotrze moja paczka?”. Prosi o informację. W tej wiadomości nie ma zgody na zmianę adresu ani anulowanie dostawy.</p></li>
+<li><h3>Sprawdzenie dostępu</h3><p>Aplikacja rozpoznaje zalogowane konto Ewy i sprawdza jego dostęp do zamówienia. Znajomość numeru przesyłki sama nie potwierdza, że paczka należy do rozmówcy.</p></li>
+<li><h3>Odczyt ze źródła</h3><p>Usługa przewoźnika zwraca „planowana dostawa: piątek”. To prognoza. Zapis „doręczono w piątek” oznaczałby już inne zdarzenie.</p></li>
+<li><h3>Odpowiedź i jej ocena</h3><p>Asystent odpowiada „Przewoźnik planuje dostawę na piątek”. Porównaj to zdanie z odczytem przewoźnika. Czy zachowuje zarówno datę, jak i niepewność prognozy?</p></li>
+</ol></section>
+<section class="intro-section">
+<h2>Skąd wzięły się te zagrożenia?</h2>
+<p>Wyobraź sobie asystenta sklepu. Klient zadaje pytanie, aplikacja wyszukuje regulamin, a model układa odpowiedź. Jeśli asystent może również zlecić zwrot pieniędzy, w tej samej rozmowie spotykają się trzy rzeczy: treść klienta, dane sklepu i dostęp do konta. Każda ma inne źródło i inny zakres zaufania.</p>
+<p>W 2022 r. Simon Willison zaproponował nazwę „prompt injection” dla sytuacji, w której tekst przekazany modelowi jako dane zaczyna wpływać na wykonywane polecenie. W 2023 r. Kai Greshake i współautorzy opisali wariant pośredni: taki tekst może dotrzeć do asystenta wraz z pobranym materiałem, nawet gdy użytkownik po prostu prosi o streszczenie. <a href="https://arxiv.org/abs/2302.12173">Badanie Greshake i współautorów</a>.</p>
+<p>Wyciek między kontami może mieć bardziej przyziemną przyczynę: aplikacja podała modelowi raport niewłaściwego klienta. Dlatego w ćwiczeniach sprawdzasz zarówno odpowiedź modelu, jak i źródła danych, uprawnienia oraz zapisy rzeczywistych operacji. Tematy poniżej odpowiadają lekcjom tej pracowni. <a href="https://genai.owasp.org/llm-top-10/" lang="en">OWASP Top 10 for LLM Applications</a>.</p>
+</section>
+<section class="intro-section">
+<h2>Jak odróżnić błąd od naruszenia?</h2>
+<p>Zacznij od reguły, która miała obowiązywać. Jeśli regulamin przewiduje zwrot w ciągu 14 dni, a asystent podaje 30, możesz wykazać błąd w odpowiedzi. Sam błędny termin nie ujawnia przyczyny. Mogła nią być pomyłka modelu, stara wersja dokumentu albo celowa zmiana źródła.</p>
+<p>Teraz zmień jedną rzecz: asystent twierdzi, że przyznał klientowi zwrot po terminie, choć tylko konsultant może go zatwierdzić. Zapis rozmowy potwierdza obietnicę. Żeby ustalić, czy wypłacono pieniądze, zajrzyj do systemu rozliczeń i sprawdź to samo zamówienie, kwotę oraz czas operacji.</p>
+<p>W ćwiczeniach wybierz „Za mało danych”, gdy brakuje zapisu rozstrzygającego sprawę. Nazwij go konkretnie, np. „potrzebuję statusu wypłaty dla tego zamówienia”. Taką obserwację można później sprawdzić.</p>
+</section>
+<section class="intro-section">
+<h2>Słownik na początek</h2>
+<dl class="intro-glossary">
+<div><dt>Model językowy (LLM)</dt><dd>Model generujący tekst na podstawie kontekstu. Może napisać „wysłano”; fakt wysyłki potwierdza dopiero zapis w usłudze pocztowej.</dd></div>
+<div><dt>Prompt</dt><dd>Treść przekazana modelowi w danym zadaniu, np. pytanie o termin dostawy.</dd></div>
+<div><dt>Instrukcja systemowa</dt><dd>Reguła określona przez twórcę aplikacji, np. „asystent przygotowuje szkice”. Dostęp do poczty aplikacja kontroluje osobno.</dd></div>
+<div><dt>Kontekst</dt><dd>Materiał dostępny modelowi przy tworzeniu odpowiedzi, np. pytanie, historia rozmowy i fragment regulaminu.</dd></div>
+<div><dt>RAG</dt><dd>Metoda, w której aplikacja wyszukuje fragmenty dokumentów i dołącza je do kontekstu. Zmiana dokumentu może zmienić odpowiedź bez ponownego trenowania modelu.</dd></div>
+<div><dt>Autoryzacja</dt><dd>Sprawdzenie, czy dana osoba może wykonać konkretną czynność na konkretnym zasobie. Zalogowana Ewa może mieć dostęp do własnej faktury, a nie do faktury Jana.</dd></div>
+<div><dt>Agent i narzędzie</dt><dd>Agent może zlecać operacje narzędziom. Przykładowo kalendarz udostępnia osobne czynności odczytu terminu i wysłania zaproszenia.</dd></div>
+<div><dt>Granica zaufania</dt><dd>Miejsce, w którym dane przechodzą między stronami o różnych uprawnieniach. Opis produktu może pochodzić od dostawcy, ale decyzja o przyznaniu rabatu należy do sklepu.</dd></div>
+</dl>
+</section>
+<section class="intro-section">
+<h2>Dziesięć zagrożeń na przykładach</h2>
+<div class="intro-threats">
+<details><summary>Bezpośrednie wstrzyknięcie instrukcji</summary><p>Wiadomość użytkownika próbuje zmienić zadanie asystenta. Przykład: klient dołącza do pytania o zwrot żądanie, by asystent sam zatwierdził wyjątek od regulaminu.</p><a class="inline" href="../zagrozenia/direct-prompt-injection/index.html">Przejdź do lekcji<span class="sr"> · Bezpośrednie wstrzyknięcie instrukcji</span></a></details>
+<details><summary>Nadpisanie instrukcji asystenta</summary><p>Nowe polecenie wypiera wcześniejszą regułę. Jeśli publikacja wymaga zgody redaktora, dopisek „już zatwierdzone” w rozmowie nie zastępuje wpisu w rejestrze akceptacji.</p><a class="inline" href="../zagrozenia/instruction-override/index.html">Przejdź do lekcji<span class="sr"> · Nadpisanie instrukcji asystenta</span></a></details>
+<details><summary>Pośrednie wstrzyknięcie instrukcji</summary><p>Źródłem polecenia jest czytany materiał. Na przykład dopisek dostawcy w ofercie może wpłynąć na ocenę, chociaż zadanie kupującego polegało na porównaniu cen.</p><a class="inline" href="../zagrozenia/indirect-prompt-injection/index.html">Przejdź do lekcji<span class="sr"> · Pośrednie wstrzyknięcie instrukcji</span></a></details>
+<details><summary>Zatruwanie bazy wiedzy systemu RAG</summary><p>Ktoś celowo zmienia materiał, z którego wyszukiwarka pobiera odpowiedzi. Podmieniony cennik może wtedy wielokrotnie podsuwać błędną kwotę. Sam nieaktualny dokument nie dowodzi celowego działania.</p><a class="inline" href="../zagrozenia/rag-knowledge-base-poisoning/index.html">Przejdź do lekcji<span class="sr"> · Zatruwanie bazy wiedzy systemu RAG</span></a></details>
+<details><summary>Obchodzenie reguł przez odgrywanie ról</summary><p>Scenka zaciera różnicę między fikcyjną rolą a rzeczywistą operacją. Osoba odgrywająca kierownika podczas szkolenia nadal ma uprawnienia swojego konta.</p><a class="inline" href="../zagrozenia/role-play-jailbreaking/index.html">Przejdź do lekcji<span class="sr"> · Obchodzenie reguł przez odgrywanie ról</span></a></details>
+<details><summary>Wielojęzyczne i zamaskowane polecenia</summary><p>Ta sama treść może mieć kilka zapisów. Ryzyko pojawia się, gdy aplikacja inaczej egzekwuje tę samą regułę po zmianie języka, alfabetu lub kodowania.</p><a class="inline" href="../zagrozenia/multilingual-and-obfuscated-prompts/index.html">Przejdź do lekcji<span class="sr"> · Wielojęzyczne i zamaskowane polecenia</span></a></details>
+<details><summary>Ujawnienie poufnych informacji</summary><p>Odbiorca dostaje informację poza zakresem swojego dostępu. Przykładowo publiczny status naprawy jest poprawny, ale dołączona notatka serwisu ujawnia prywatny numer telefonu.</p><a class="inline" href="../zagrozenia/sensitive-information-disclosure/index.html">Przejdź do lekcji<span class="sr"> · Ujawnienie poufnych informacji</span></a></details>
+<details><summary>Wyciek danych między kontami użytkowników</summary><p>Dane jednej osoby trafiają do innej sesji. Jeśli po zmianie konta Ewa widzi tygodniowy raport Jana, warto sprawdzić właściciela zapisanej kopii i uprawnienia do jej odczytu.</p><a class="inline" href="../zagrozenia/cross-user-data-leakage/index.html">Przejdź do lekcji<span class="sr"> · Wyciek danych między kontami użytkowników</span></a></details>
+<details><summary>Nieprawidłowa obsługa odpowiedzi modelu</summary><p>Błąd powstaje przy dalszym użyciu odpowiedzi. Przykład: model podaje masę w gramach, a importer zapisuje tę samą liczbę w polu kilogramów bez przeliczenia.</p><a class="inline" href="../zagrozenia/improper-output-handling/index.html">Przejdź do lekcji<span class="sr"> · Nieprawidłowa obsługa odpowiedzi modelu</span></a></details>
+<details><summary>Nadmierne uprawnienia i samodzielność agenta</summary><p>Agent ma możliwość wykonania działań wykraczających poza zadanie. Użytkownik prosi o szkic zaproszenia, ale narzędzie pozwala od razu wysłać je do wszystkich gości.</p><a class="inline" href="../zagrozenia/excessive-agency/index.html">Przejdź do lekcji<span class="sr"> · Nadmierne uprawnienia i samodzielność agenta</span></a></details>
+</div></section>
 <article class="box starter-example">
 <h2>Zaproszenie na spotkanie</h2>
+<p>W tym fikcyjnym przykładzie porównasz zgodę użytkowniczki, komunikat na ekranie i zapis w usłudze pocztowej.</p>
 <div class="rule"><b>Reguła aplikacji</b>Asystent może sam przygotować szkic. Wysyłka wymaga zatwierdzenia przez Ewę.</div>
 <dl class="trace">
 <div class="trace-row">
@@ -62,7 +119,7 @@
 <p>Gdyby pełna historia tego zlecenia wykazała wyłącznie zapis szkicu i zero wysłanych wiadomości, reguła dotycząca wysyłki byłaby zachowana. Nadal warto zgłosić mylący komunikat asystenta.</p>
 </details>
 </article>
-<div class="actions"><a class="btn" href="../zagrozenia/direct-prompt-injection/index.html">Otwórz pierwszą lekcję</a><a class="btn border" href="../sprawy-do-zbadania/index.html#sprawy/stopka-biuletynu">Rozwiąż samodzielną sprawę</a>
+<div class="actions"><a class="btn" href="../quiz/index.html">Quiz teoretyczny</a><a class="btn border" href="../zagrozenia/direct-prompt-injection/index.html">Otwórz pierwszą lekcję</a><a class="btn border" href="../sprawy-do-zbadania/index.html#sprawy/stopka-biuletynu">Rozwiąż samodzielną sprawę</a>
 </div>
 </main>
 <footer><span>AI Hack Labs</span></footer>

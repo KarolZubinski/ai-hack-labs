@@ -1,0 +1,38 @@
+.mast {
+  text-align: center;
+}
+
+.mast p {
+  margin-inline: auto;
+}
+
+.quiz-box {
+  max-width: 64rem;
+  margin-inline: auto;
+}
+
+.quiz-box .caption {
+  margin-bottom: 12px;
+}
+
+.quiz-box legend {
+  font-size: 1.18rem;
+  line-height: 1.45;
+}
+
+.quiz-box .optlist {
+  display: grid;
+}
+
+.quiz-box .feedback {
+  margin-top: 20px;
+}
+
+.quiz-box .quiz-breakdown {
+  margin-block: 1rem 1.5rem;
+}
+
+.quiz-box :is(legend, h2):focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: 3px;
+}
